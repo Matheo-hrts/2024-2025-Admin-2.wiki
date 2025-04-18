@@ -9,9 +9,9 @@
 ## Vulnérabilités et menaces
 
 Les vulnérabilités des biens physiques sont les suivantes:
-- L'accès à la machines physiquement par une personne malintentionnée ce qui peut-être provoqué par le manque de précautions par le détenteur des accès.
-- Les risques envirônementaux tels que les inondations, les tremblements de terres, les tempêtes, les incendies (OVH) etc...
-- Les attaques logiciels tels que le DDoS qui a pour but de saturer un serveur pour que celui-ci n'arrive plus à répondre aux requêtes.
+- L'accès à la machine physiquement par une personne malintentionnée. Ce qui peut être provoqué par le manque de précautions par le détenteur des accès.
+- Les risques environnementaux tels que les inondations, les tremblements de terres, les tempêtes, les incendies (OVH) etc...
+- Les attaques logiciels telles que les attaques par déni de service (DDoS) qui a pour but de saturer un serveur pour que celui-ci n'arrive plus à répondre aux requêtes.
 
 Les vulnérabilités des biens immatériels sont les suivantes:
 - Pour le DNS:
@@ -40,39 +40,39 @@ Pour ce qui concerne les biens logiques ils sont principalement:
 
 | #  | Menace                               | Probabilité | Impact    | Estimation du risque | Contre-mesure                                                                                                                     |
 |----|--------------------------------------|-------------|-----------|----------------------|-----------------------------------------------------------------------------------------------------------------------------------|
-| 1  | Accès aux machines physiques          | Moyennes    | Très fort | Très fort            | Instruire les personnes ayant accès au matériels des risques, chiffrer les données des ordinateurs,...                             |
-| 2  | Risques environementaux              | Faible      | Très fort      | Fort                 | Mises en places de copies, backup pour reconstruire et perdre le moins d'informations en cas de catastrophes.                     |
-| 3  | DDos                                 | Elevé       | Moyen     | Moyen                | Mises en places de fail2ban et filtrage des ping et accès au site ou web.                                                         |
-| 4  | Cache poisoning                      | Faible      | Moyen     | Faible               | Mises en places de DNSSEC.                                                                                                        |
+| 1  | Accès aux machines physiques          | Moyennes    | Très fort | Très fort            | Instruire les personnes ayant accès au matériel des risques, chiffrer les données des ordinateurs,...                             |
+| 2  | Risques environnementaux              | Faible      | Très fort      | Fort                 | Mises en places de copies, backup pour reconstruire et perdre le moins d'informations en cas de catastrophes.                     |
+| 3  | DDoS                                 | Elevé       | Moyen     | Moyen                | Mise en place de fail2ban et filtrage des ping et accès au site ou web.                                                         |
+| 4  | Cache poisoning                      | Faible      | Moyen     | Faible               | Mise en place de DNSSEC.                                                                                                        |
 | 5  | ID spoofing                          | Moyen       | Fort      | Moyen                | Mises en places de vérifications du serveur dns pour que le client ne se retrouve pas sur les mauvais sites web/autres.            |
-| 6  | Tunneling DNS                        | Moyen       | Fort      | Fort                 | Mise en place d'un pare-feu bien configurer pour éviter que celui ci ne se fasse contourner plus mise en place d'un reverse proxy. |
-| 7  | Injections SQL                       | Moyen       | Faible    | Moyen                | Utiliser des APIs qui ont des vérifications anti injections + des vérifications supplémentaires si nécessaire                      |
+| 6  | Tunneling DNS                        | Moyen       | Fort      | Fort                 | Mise en place d'un pare-feu bien configurer pour éviter que celui-ci ne se fasse contourner plus mise en place d'un reverse proxy. |
+| 7  | Injections SQL                       | Moyen       | Faible    | Moyen                | Utiliser des APIs qui ont des vérifications anti injections et éventuellement des vérifications supplémentaires si nécessaire                      |
 | 8  | Fuites de données                    | Faible      | Très fort | Fort                 | Vérifier régulièrement les systèmes de sécurité ainsi que les mettre à jour pour éviter les failles de sécurité.                |
-| 9  | Mauvaises configurations de sécurité | Faible      | Très fort | Fort                 | Vérifier les installations de sécurité et régulièrement faire des mises à jour, si nécessaire programmer des bugs bounty.         |
+| 9  | Mauvaises configurations de sécurité | Faible      | Très fort | Fort                 | Vérifier les installations de sécurité et régulièrement faire des mises à jour. Si nécessaire programmer des bugs bounty.         |
 | 10 | Problèmes de cryptographies          | Faible      | Fort      | Moyen                | Vérifier les signatures cryptographiques ainsi que les clés d'encryptions.                                                         |
 
 Nous pouvons observer que les risques à surveiller en priorité sont: #1, #8 et #9.
 
 ## Contre-mesures
 
-Les contres mesures à mettre en places principalement seront celles-ci:
-1. Instruire les personnes ayant accès aux matériels des risques, chiffrer les données des ordinateur,...
-  Ceci nécessite beaucoup de moyen mais est nécessaire car il s'agit d'un des plus gros risques étant donné que l'accès à du matériel physiques d'un détenant des droits haut placé rend possiblement tout le réseaux vulnérable/compromis.
+Les contre-mesures à mettre en places principalement seront celles-ci:
+1. Instruire les personnes ayant accès au matériel des risques, chiffrer les données des ordinateurs,...
+  Ceci nécessite beaucoup de moyens mais est nécessaire car il s'agit d'un des plus gros risques étant donné que l'accès à du matériel physique d'un détenant des droits haut placé rend possiblement tout le réseau vulnérable/compromis.
 
 8. Vérifier régulièrement les systèmes de sécurité ainsi que les mettre à jour pour éviter les failles de sécurité.
-  Ceci ne nécessite pas nécessairement beaucoup de moyen ni de temps juste d'être rigoureux concernant les mises à jours ainsi que les tests de sécurité.
+  Ceci ne nécessite pas nécessairement beaucoup de moyens ni de temps. Juste d'être rigoureux concernant les mises à jour ainsi que les tests de sécurité.
 
 9. Vérifier les installations de sécurité et régulièrement faire des mises à jour, si nécessaire programmer des bugs bounty.
-  Ceci est en partie couvert par le point 8 néanmoins la possibilité de bugs bounty reste intéressante bien que couteuse.
+  Ceci est en partie couvert par le point 8, néanmoins la possibilité de bugs bounty reste intéressante bien que coûteuse.
 
 ## Gestion des risques résiduels et procédures de détection/réaction/récupération
 
 RTO:
-  En ce qui concerne le temps consacrer à la procédure détection/réaction/récupérations ne devrais pas prendre plus d'une demi-journée de travail (4 heures) ceci sans compter le temps nécessaire par le serveur pour copier les données perdues.
+  En ce qui concerne le temps consacré à la procédure détection/réaction/récupération ne devrait pas prendre plus d'une demi-journée de travail (4 heures) ceci sans compter le temps nécessaire par le serveur pour copier les données perdues.
 
 RPO:
-  Nous ne pouvons pas nous permettre de perdre des données qui n'ont pas été backup de plus de 24 heures. Après ce délais les données perdues seraient de plus en plus difficile à récupérer.
+  Nous ne pouvons pas nous permettre de perdre des données qui n'ont pas été backup de plus de 24 heures. Après ce délai, les données perdues seraient de plus en plus difficiles à récupérer.
 
 ## Amélioration continue
 
-Pour que les biens aussi bien physique que logique soit protéger, des vérifications rigoureuses et redondantes sont nécessaires pour éviter les plus possibles les différents problèmes qui pourraient être rencontrer ainsi que que les menaces 'day 0'.
+Pour que les biens aussi bien physiques que logiques soient protégés, des vérifications rigoureuses et redondantes sont nécessaires pour éviter le plus possibles les différents problèmes qui pourraient être rencontrés ainsi que les menaces 'day 0'.
