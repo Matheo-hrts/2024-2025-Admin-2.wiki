@@ -1,10 +1,10 @@
 ## Identifications des biens
 
-1. Nos biens physiques sont les suivants: dans notre cas il n'y a qu'un seul serveur étant donné que tous les services sont hébergé sur un seul VPS, néanmoins il faut aussi prendre en compte les ordinateurs des personnes ayant accès au VPS lui même et surtout leur clé publique.
+1. Nos biens physiques sont les suivants, dans notre cas il n'y a qu'un seul serveur étant donné que tous les services sont hébergé sur un seul VPS. Néanmoins il faut aussi prendre en compte les ordinateurs des personnes ayant accès au VPS lui même et surtout leur clé publique.
 
-2. Pour les biens immatériels cela concerne les différents services/conteneurs: le DNS, le WEB, le PHP, MariaDB ainsi que le Mail. 
+2. Les biens immatériels concernent les différents services/conteneurs: le DNS, le WEB, le PHP, MariaDB ainsi que le Mail. 
 
-3. En ce qui concerne les biens logiques: il y a surtout les données contenus à l'intérieur de la database, mais aussi les comptes mails du domaine. 
+3. En ce qui concerne les biens logiques, il y a surtout les données contenus à l'intérieur de la database, mais aussi les comptes mails du domaine. 
 
 ## Vulnérabilités et menaces
 
@@ -40,15 +40,15 @@ Pour ce qui concerne les biens logiques ils sont principalement:
 
 | #  | Menace                               | Probabilité | Impact    | Estimation du risque | Contre-mesure                                                                                                                     |
 |----|--------------------------------------|-------------|-----------|----------------------|-----------------------------------------------------------------------------------------------------------------------------------|
-| 1  | Accès au machines physiques          | Moyennes    | Très fort | Très fort            | Instruire les personnes ayant accès au matériels des risques, chiffrer les données des ordinateur,...                             |
+| 1  | Accès aux machines physiques          | Moyennes    | Très fort | Très fort            | Instruire les personnes ayant accès au matériels des risques, chiffrer les données des ordinateurs,...                             |
 | 2  | Risques environementaux              | Faible      | Très fort      | Fort                 | Mises en places de copies, backup pour reconstruire et perdre le moins d'informations en cas de catastrophes.                     |
 | 3  | DDos                                 | Elevé       | Moyen     | Moyen                | Mises en places de fail2ban et filtrage des ping et accès au site ou web.                                                         |
 | 4  | Cache poisoning                      | Faible      | Moyen     | Faible               | Mises en places de DNSSEC.                                                                                                        |
-| 5  | ID spoofing                          | Moyen       | Fort      | Moyen                | Mises en places de vérifications du serveur dns pour que le clients ne se retrouve pas sur les mauvais site web/autres.            |
+| 5  | ID spoofing                          | Moyen       | Fort      | Moyen                | Mises en places de vérifications du serveur dns pour que le client ne se retrouve pas sur les mauvais sites web/autres.            |
 | 6  | Tunneling DNS                        | Moyen       | Fort      | Fort                 | Mise en place d'un pare-feu bien configurer pour éviter que celui ci ne se fasse contourner plus mise en place d'un reverse proxy. |
 | 7  | Injections SQL                       | Moyen       | Faible    | Moyen                | Utiliser des APIs qui ont des vérifications anti injections + des vérifications supplémentaires si nécessaire                      |
-| 8  | Fuites de données                    | Faible      | Très fort | Fort                 | Vérifier régulièrement les systèmes de sécurité ainsi que les mettre a jours pour éviter les failles de sécurité.                |
-| 9  | Mauvaises configurations de sécurité | Faible      | Très fort | Fort                 | Vérifier les installations de sécurité et régulièrement faire des mises à jours, si nécessaire programmer des bugs bounty.         |
+| 8  | Fuites de données                    | Faible      | Très fort | Fort                 | Vérifier régulièrement les systèmes de sécurité ainsi que les mettre à jour pour éviter les failles de sécurité.                |
+| 9  | Mauvaises configurations de sécurité | Faible      | Très fort | Fort                 | Vérifier les installations de sécurité et régulièrement faire des mises à jour, si nécessaire programmer des bugs bounty.         |
 | 10 | Problèmes de cryptographies          | Faible      | Fort      | Moyen                | Vérifier les signatures cryptographiques ainsi que les clés d'encryptions.                                                         |
 
 Nous pouvons observer que les risques à surveiller en priorité sont: #1, #8 et #9.
