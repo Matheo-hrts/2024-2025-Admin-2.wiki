@@ -16,6 +16,8 @@ Il va donc falloir retirer le domaine students.ephec.be de la config Postfix/vho
 # 5. Validation
 ## Procédure
 Avec ´´docker exec -it mailserver /bin/bash´´ suivis de ´´nano /etc/postfix/vhost´´ on peut constater qu'il n'y plus le domaine dans postfix.<br>
+![image](https://github.com/user-attachments/assets/81151773-fc73-4e28-ab68-71690478ea75)
+
 
 ## Vérification
 Maintenant en envoyant un mail à students.ephec.be il arrive bien à destination.
