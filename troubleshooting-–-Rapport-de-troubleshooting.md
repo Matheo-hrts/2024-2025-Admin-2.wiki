@@ -4,6 +4,11 @@ https://github.com/Matheo-hrts/2024-2025-Admin-2/issues/1
 
 # 2. Analyse du problème<br>
 
+![image](https://github.com/user-attachments/assets/88d04a23-cfe9-4dab-bcfa-5630bd22b9a6)
+
+Après avoir effectué une capture wireshark sur le vps, on constate une erreur à la ligne 12-13.
+
+
 # 3. Explication du problème 
 <br>
 Le problème venait bien d'une mauvaise configuration du mail où le domaine students.ephec.be avait été ajouter dans le fichier de configuration de PostFix. Ce dernier traité le domaine en question comme un domaine local donc Postfix pense être responsable du domaine. Et lorsqu'il tente de livrer les mails localement les users de ce domaine n'existe pas sur le serveur. 
