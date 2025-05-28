@@ -1,3 +1,8 @@
+## Schéma
+
+![Sans-titre-2025-05-28-1519](https://github.com/user-attachments/assets/d28d5a10-ef12-458e-a7ac-e2cb6980b8db)
+
+
 ## Identifications des biens
 
 1. Nos biens physiques sont les suivants, dans notre cas il n'y a qu'un seul serveur étant donné que tous les services sont hébergé sur un seul VPS. Néanmoins il faut aussi prendre en compte les ordinateurs des personnes ayant accès au VPS lui même et surtout leur clé publique.
