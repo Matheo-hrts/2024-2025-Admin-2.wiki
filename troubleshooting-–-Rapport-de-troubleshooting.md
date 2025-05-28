@@ -4,9 +4,11 @@ https://github.com/Matheo-hrts/2024-2025-Admin-2/issues/1
 
 # 2. Analyse du problème<br>
 
-![image](https://github.com/user-attachments/assets/88d04a23-cfe9-4dab-bcfa-5630bd22b9a6)
+## Logs
 
-Après avoir effectué une capture wireshark sur le vps, on constate une erreur à la ligne 12-13.
+![image](https://github.com/user-attachments/assets/be2bf96d-9c78-49d7-bfad-8c76dc0f378f)
+
+Suite à l'analyse des logs, nous constatons que le mailserver cherche un utilisateur de son propre domaine à la place d'un domaine externe.
 
 
 # 3. Explication du problème 
@@ -23,9 +25,11 @@ Il va donc falloir retirer le domaine students.ephec.be de la config Postfix/vho
 Avec `docker exec -it mailserver /bin/bash` suivis de `nano /etc/postfix/vhost` on peut constater qu'il n'y plus le domaine dans postfix.<br>
 ![image](https://github.com/user-attachments/assets/81151773-fc73-4e28-ab68-71690478ea75)
 
-Il n'y a plus d'erreur lorsqu'on fait une capture
+Les logs n'affichent plus d'erreur :
 
-![image](https://github.com/user-attachments/assets/6af8dc9c-c109-4163-be37-d546ad80902b)
+![image](https://github.com/user-attachments/assets/75f9e7f2-c998-44e0-a8fe-f0254c90e0d5)
+
+Nous pouvons observer que notre serveur mail se connecte avec l'entité `students.ephec.be`
 
 
 ## Vérification
