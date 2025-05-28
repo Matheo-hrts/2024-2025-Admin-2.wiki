@@ -64,6 +64,16 @@ Les contre-mesures à mettre en places principalement seront celles-ci:
 1. Instruire les personnes ayant accès au matériel des risques, chiffrer les données des ordinateurs,...
   Ceci nécessite beaucoup de moyens mais est nécessaire car il s'agit d'un des plus gros risques étant donné que l'accès à du matériel physique d'un détenant des droits haut placé rend possiblement tout le réseau vulnérable/compromis.
 
+2. La protection du DNS via, l'interdiction de la récursion, l'interdiction de la mise en cache, un accès ouvert mais contrôlé :``recursion no; allow-query-cache { none; };`` et avec le DNSSEC. Le DNSSEC permet de garantir l’authenticité et l’intégrité des enregistrements DNS grâce à des signatures cryptographiques. Chaque réponse DNS est accompagnée d’une signature (RRSIG), vérifiable par les clients via une clé publique publiée dans le DNS. Cela empêche les attaques de type DNS spoofing ou cache poisoning, en assurant que les données DNS proviennent bien de la source légitime et qu’elles n’ont pas été altérées.
+
+3. Travailler sous un utilisateur non privilégié plutôt que root pour renforcer la sécurité et la traçabilité.
+
+4. Isoler dans des conteneurs Docker distincts (web, PHP, DB) limite les risques en cas de compromission. 
+
+5. La gestion des logs via stdout et stderr permet de garder un oeil, de localiser et résoudre de possibles failles de sécurités.
+
+6. Isoler la db pour pas quelle ne soit dans le même résaux que les autres serveurs. Et s'assurer de la sauvegarde de cette dernière. La mise en place de sauvegardes régulières de la base de données est essentielle pour prévenir la perte de données en cas d’incident. Dans notre infrastructure Docker, cela passe par l’utilisation de volumes pour garantir la persistance, et l’export des données.
+
 8. Vérifier régulièrement les systèmes de sécurité ainsi que les mettre à jour pour éviter les failles de sécurité.
   Ceci ne nécessite pas nécessairement beaucoup de moyens ni de temps. Juste d'être rigoureux concernant les mises à jour ainsi que les tests de sécurité.
 
