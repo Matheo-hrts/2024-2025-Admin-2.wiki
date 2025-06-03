@@ -2,6 +2,12 @@
 
 ![Sans-titre-2025-05-28-1519](https://github.com/user-attachments/assets/d28d5a10-ef12-458e-a7ac-e2cb6980b8db)
 
+Dans le schéma ci-est présenté un diagramme de la structure des services dans notre VPS fourni par OVH.
+Le VPS possède le pare-feu physique d’OVH ainsi qu’un pare-feu logiciel géré avec UFW.
+Nos différents services sont les suivants:
+- Le DNS, qui a pour but de permettre aux différents clients/employés/autres de pouvoir accéder à notre VPS par le biais de son nom de domaine, pour cela il faut que le port 53 soit exposé aussi bien en TCP qu’en UDP.
+- Le Web, qui a pour but de fournir un site web relié à une base de données (MariaDB) par le biais de PHP. Nous isolons la base de données dans un réseau avec comme seul communiquant le service PHP qui lui peut ensuite relayer les informations aux services nginx. Il faut donc que nginx soit accessible depuis l’extérieur en ouvrant les ports 80 et 443 pour HTTP et HTTPS respectivement, toutefois une connexion sur le port 80 sera redirigée sur le port 443 afin d’utiliser la norme HTTPS.
+- Le mail, qui a pour but de fournir des adresses mails et gérer ces dits mails pour les employés, il faut donc que les ports SMTP (25), ESMTP (465 et 587) et IMAP (143 et 993) soient ouverts, tous avec TLS implicite et explicite.
 
 ## Identifications des biens
 
@@ -20,26 +26,21 @@ Les vulnérabilités des biens physiques sont les suivantes:
 
 Les vulnérabilités des biens immatériels sont les suivantes:
 - Pour le DNS:
-  - Le Cache poisoning.
-  - Le ID spoofing.
-  - Le tunneling DNS.
-  - Le DDoS
+  - Le cache poisoning: Le principe consiste à envoyer des informations falsifiées au résolveur.
+  - L'ID spoofing: C'est l'usurpation d'identité d'un DNS pour faire croire au client que nous sommes le DNS légitime et rediriger vers des IPs malveillantes.
+  - Le tunneling DNS: Utiliser les messages DNS pour passer à travers les mesures de sécurité.
+  - Le DDoS: Envoyer un nombre important de requêtes afin de mettre hors service le DNS.
 - Pour le WEB/PHP/MariaDB:
-  - Le DDoS.
-  - Les injections SQL.
-  - Les fuites de données.
-  - Les mauvaises configurations de sécurité.
-  - Un contrôle d'accès cassé/mal configuré.
-  - Des problèmes de cryptographies.
+  - Le DDoS: Envoyer un nombre important de requêtes afin de mettre hors service le service Web.
+  - Les injections SQL: Un attaquant injecte du code malveillant par le biais d’une requête SQL.
+  - Les mauvaises configurations de sécurité: Ne pas changer la configuration par défaut, ne pas mettre de mot de passe ou laisser ceux par défaut.
+  - Un contrôle d'accès mal configuré: Un contrôle d'accès mal configuré peut donner des accès à des données sensibles à des personnes non autorisées.
+  - Des problèmes de cryptographie: Les données sensibles ne sont pas correctement protégées, ce qui mène à la compromission de données sensibles.
 - Pour le mail:
-  - Les fuites de données.
-  - Des problèmes de cryptographies.
-  - Un accès non autorisé.
-
-Pour ce qui concerne les biens logiques ils sont principalement:
-- Les fuites de données.
-- Les accès non autorisés.
-- Les problèmes de cryptographies/hashage.
+  - Interceptions et modifications d'un mail : Intercepter un mail et modifier son contenu avant de le rediriger vers le destinataire.
+  - DDoS: Envoyer un nombre important de requêtes afin de mettre hors service le service Mail.
+  - L'ID spoofing: C'est l'usurpation d'identité d'un Mail pour faire croire au client que nous sommes le Mail légitime et envoyer des mails de spams ou de phishing.
+  - Mauvaise configuration: Une mauvaise configuration du service mail peut entraîner un blacklisting de la part des autres serveurs mail.
 
 ## Analyses des risques
 
@@ -60,34 +61,68 @@ Nous pouvons observer que les risques à surveiller en priorité sont: #1, #8 et
 
 ## Contre-mesures
 
-Les contre-mesures à mettre en places principalement seront celles-ci:
-1. Instruire les personnes ayant accès au matériel des risques, chiffrer les données des ordinateurs,...
-  Ceci nécessite beaucoup de moyens mais est nécessaire car il s'agit d'un des plus gros risques étant donné que l'accès à du matériel physique d'un détenant des droits haut placé rend possiblement tout le réseau vulnérable/compromis.
+- Firewall: Mise en place d’un pare-feu logiciel (UFW) en plus de celui matériel afin de limiter les ports ouverts.
 
-2. La protection du DNS via, l'interdiction de la récursion, l'interdiction de la mise en cache, un accès ouvert mais contrôlé :``recursion no; allow-query-cache { none; };`` et avec le DNSSEC. Le DNSSEC permet de garantir l’authenticité et l’intégrité des enregistrements DNS grâce à des signatures cryptographiques. Chaque réponse DNS est accompagnée d’une signature (RRSIG), vérifiable par les clients via une clé publique publiée dans le DNS. Cela empêche les attaques de type DNS spoofing ou cache poisoning, en assurant que les données DNS proviennent bien de la source légitime et qu’elles n’ont pas été altérées.
+- SSH: 
+  - Changer le port par défaut de SSH (22) pour un autre plus aléatoire et robuste.
+  - Instaurer l’obligation de s’authentifier avec une clé SSH (donc aussi désactiver le login par mot de passe).
+  - Désactiver le login du compte superutilisateur.
 
-3. Travailler sous un utilisateur non privilégié plutôt que root pour renforcer la sécurité et la traçabilité.
+- Mise à jour fréquente: Mettre à jour régulièrement le VPS ainsi que les différents services et conteneurs.
 
-4. Isoler dans des conteneurs Docker distincts (web, PHP, DB) limite les risques en cas de compromission. 
+- Limiter les droits: Nous limitons les droits octroyés à chacun des employés au strict minimum pour pouvoir mener à bien son travail, mais personne ne doit avoir de droits octroyés sans raison valable.
 
-5. La gestion des logs via stdout et stderr permet de garder un oeil, de localiser et résoudre de possibles failles de sécurités.
+- Backups: Nous prenons soin de faire des backups de manière régulière en suivant la règle des 3-2-1 (avoir au minimum 3 copies des données, sur au moins 2 machines physiques différentes et au moins une dans une autre position géographique).
 
-6. Isoler la db pour pas quelle ne soit dans le même résaux que les autres serveurs. Et s'assurer de la sauvegarde de cette dernière. La mise en place de sauvegardes régulières de la base de données est essentielle pour prévenir la perte de données en cas d’incident. Dans notre infrastructure Docker, cela passe par l’utilisation de volumes pour garantir la persistance, et l’export des données.
+- Fail2Ban: Instaurer Fail2Ban, un service permettant de limiter les intrusions par brute force en bannissant les IPs ayant échoué à s’authentifier à plusieurs reprises.
 
-8. Vérifier régulièrement les systèmes de sécurité ainsi que les mettre à jour pour éviter les failles de sécurité.
-  Ceci ne nécessite pas nécessairement beaucoup de moyens ni de temps. Juste d'être rigoureux concernant les mises à jour ainsi que les tests de sécurité.
+- DNSSEC: Nous avons instauré les DNSSEC sur notre service DNS (Bind9) pour pouvoir certifier la validité des ressources provenant de nos Resource Records. La zone parente a elle aussi enregistré un DS, ce qui permet de déléguer son autorité sur notre serveur.
 
-9. Vérifier les installations de sécurité et régulièrement faire des mises à jour, si nécessaire programmer des bugs bounty.
-  Ceci est en partie couvert par le point 8, néanmoins la possibilité de bugs bounty reste intéressante bien que coûteuse.
+- DKIM: Nos mails possèdent une signature DKIM qui permet d’authentifier le serveur d’où le mail provient. Elle permet au destinataire de confirmer l’identité de l’expéditeur pour limiter les risques de phishing ou de spams.
+
+- DMARC: Une politique DMARC a été mise en place, permettant plusieurs actions quant à la gestion des spams (par exemple, la mise en quarantaine).
+
+- SPF: Un Resource Record de type TXT dans la zone DNS permet de signaler au monde quels serveurs mail sont autorisés à envoyer des mails.
+
+- TLS: Nous créons un certificat TLS avec Let’s Encrypt pour les services web et mail. L’utilisation de TLS permet de sécuriser les mails ainsi que les services web.
+
+- SpamAssassin: Instaurer SpamAssassin, un service qui permet de détecter les spams entrants de manière efficace. Il permet de filtrer les spams sur notre service mail.
+
+- Docker Network: Pour isoler nos différents services et limiter les risques, nous utilisons des networks Docker pour nos services, comme nous pouvons le voir, par exemple, entre nginx et PHP ainsi qu’entre PHP et MariaDB dans le diagramme plus haut.
+
+- Docker Swarm: Afin de limiter les dégâts d’une attaque DDoS, la mise en place de Swarm permet une haute disponibilité de nos services.
+
+- Confidentialité: Nous prenons soin de ne pas divulguer d’informations sensibles telles que mots de passe, noms d’utilisateurs ou autres, malgré le fait que notre code soit présent sur GitHub ou Docker Hub. Les données sensibles doivent être mises soit dans des `.secrets`, soit dans des `.env`.
+
+- Suivi des dernières nouveautés en ce qui concerne les failles de sécurité: Garder un œil et être au courant des dernières failles de sécurité est très important pour la sécurisation de nos services et nous permet d’agir de manière préventive.
+
+- Avoir plusieurs hébergeurs ou au moins plusieurs positions géographiques: Avoir soit plusieurs hébergeurs, soit choisir plusieurs positions géographiques pour nos serveurs permet, en cas de catastrophe (ex. incendie d’OVH en 2021), que l’impact soit moins important de notre côté.
+
 
 ## Gestion des risques résiduels et procédures de détection/réaction/récupération
+- Gestion des risques résiduels :  
+  Nous traitons déjà en grande partie les risques cités, malgré cela certains restent présents :
 
-RTO:
-  En ce qui concerne le temps consacré à la procédure détection/réaction/récupération ne devrait pas prendre plus d'une demi-journée de travail (4 heures) ceci sans compter le temps nécessaire par le serveur pour copier les données perdues.
+  - Accès aux machines physiques : Étant donné la nature de la présentation de notre infrastructure, nous ne pouvons pas gérer directement l'accès physique des machines. Pour cela, nous sommes contraints de faire confiance à la sécurisation d'OVH, qui est très certainement excellente. Toutefois, cela reste un point que nous ne pouvons pas gérer nous-mêmes.
 
-RPO:
-  Nous ne pouvons pas nous permettre de perdre des données qui n'ont pas été backup de plus de 24 heures. Après ce délai, les données perdues seraient de plus en plus difficiles à récupérer.
+  - DDoS : Un risque d'attaque par déni de service reste toujours très présent malgré les contre-mesures déjà mises en place. Si un attaquant venait à chercher profondément, celui-ci trouverait probablement un moyen de mettre hors service nos services avec une attaque DDoS. Si cela venait à se produire, nous couperions l'accès externe au service, préviendrions les clients de la situation et réglerions la situation le plus vite possible.
+
+  - Incidents climatiques : Les risques liés aux incidents environnementaux, bien que faibles, restent présents et il est compliqué de les résoudre. Toutefois, comme cité plus bas, dans le futur nous souhaiterions avoir des infrastructures présentes sur plusieurs positions géographiques afin de limiter les risques climatiques.
+
+
+- RTO (Recovery Time Objective):
+
+
+- RPO (Recovery Point Objective):
+
 
 ## Amélioration continue
 
-Pour que les biens aussi bien physiques que logiques soient protégés, des vérifications rigoureuses et redondantes sont nécessaires pour éviter le plus possibles les différents problèmes qui pourraient être rencontrés ainsi que les menaces 'day 0'.
+Les mesures de sécurité intégrées actuellement sont suffisantes pour l'infrastructure actuelle de l'entreprise. Toutefois, des vérifications rigoureuses sur les logs SSH du VPS, les accès à la base de données, etc., ainsi que des mises à jour régulières concernant le VPS lui-même ainsi que les conteneurs faisant tourner les différents services restent une priorité pour éviter les menaces à l'avenir. 
+
+Nous comptons engager des experts en sécurité pour vérifier qu'il n'y ait pas de risque de failles ajoutées ou créées suite à l'ajout/modification de code, ainsi que pour porter un œil attentif sur notre infrastructure et nous conseiller sur des moyens de la renforcer encore davantage. 
+
+Dans le futur, nous souhaitons aussi sensibiliser tous les employés à la cybersécurité pour limiter les attaques, par exemple de phishing. Nous souhaiterions aussi diversifier notre implantation géographique pour limiter les risques induits par les catastrophes naturelles ou incidents chez notre hébergeur. Pour finir, une implémentation d'une interface de monitoring aurait un bienfait non négligeable pour la détection d'activités anormales sur l'infrastructure.
+
+## IA
+ChatGPT a été utilisé pour corriger les fautes d'orthographes
