@@ -2,7 +2,7 @@
 
 ![Sans-titre-2025-05-28-1519](https://github.com/user-attachments/assets/d28d5a10-ef12-458e-a7ac-e2cb6980b8db)
 
-Dans le schéma ci-est présenté un diagramme de la structure des services dans notre VPS fourni par OVH.
+Dans le schéma ci-dessus est présenté un diagramme de la structure des services dans notre VPS fourni par OVH.
 Le VPS possède le pare-feu physique d’OVH ainsi qu’un pare-feu logiciel géré avec UFW.
 Nos différents services sont les suivants:
 - Le DNS, qui a pour but de permettre aux différents clients/employés/autres de pouvoir accéder à notre VPS par le biais de son nom de domaine, pour cela il faut que le port 53 soit exposé aussi bien en TCP qu’en UDP.
