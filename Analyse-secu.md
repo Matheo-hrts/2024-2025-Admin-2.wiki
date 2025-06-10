@@ -1,6 +1,6 @@
 ## Schéma
 
-![Sans-titre-2025-05-28-1519](https://github.com/user-attachments/assets/d28d5a10-ef12-458e-a7ac-e2cb6980b8db)
+![image](https://github.com/user-attachments/assets/04dd167e-6e98-4a1a-aa6d-31466895b943)
 
 Dans le schéma ci-dessus est présenté un diagramme de la structure des services dans notre VPS fourni par OVH.
 Le VPS possède le pare-feu physique d’OVH ainsi qu’un pare-feu logiciel géré avec UFW.
