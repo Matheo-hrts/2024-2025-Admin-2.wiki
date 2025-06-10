@@ -55,7 +55,19 @@ Les vulnérabilités des biens immatériels sont les suivantes:
 | 7  | Injections SQL                      |Un attaquant envoie des requêtes malveillantes dans des champs de formulaire pour exécuter du code SQL arbitraire.| Moyen       | Faible    | Moyen                | Utiliser des APIs qui ont des vérifications anti injections et éventuellement des vérifications supplémentaires si nécessaire                      |
 | 8  | Fuites de données                   |Des données peuvent être exposées à des personnes non autorisées (par erreur, piratage ou mauvaise configuration).| Faible      | Très Élevé | Élevé                 | Vérifier régulièrement les systèmes de sécurité ainsi que les mettre à jour pour éviter les failles de sécurité.                |
 | 9  | Mauvaises configurations de sécurité |Une mauvaise configuration peut ouvrir la porte à des intrusions par un port ouvert ou un accès admin non protégé.| Faible      | Très élevé | Élevé                 | Vérifier les installations de sécurité et régulièrement faire des mises à jour. Si nécessaire programmer des bugs bounty.         |
-| 10 | Problèmes de cryptographies          |L’usage de protocoles ou de clés obsolètes ou mal configurées peut compromettre la confidentialité et l’authenticité des données. Le risque est donc modéré.| Faible      | Élevé      | Moyen                | Vérifier les signatures cryptographiques ainsi que les clés d'encryptions.                                                         |
+| 10 | Problèmes de cryptographies          |L’usage de protocoles ou de clés obsolètes ou mal configurées peut compromettre la confidentialité et l’authenticité des données. Le risque est donc modéré.| Faible      | Élevé      | Moyen                | Vérifier les signatures cryptographiques ainsi que les clés d'encryptions.      
+
+| Domaine | Risque identifié | Description | Contremesures | Validation |
+|--------|------------------|-------------|----------------|------------|
+| Web | Vols de données non chiffrées | Lors de l'échange entre un service web et un utilisateur, les informations sont visibles en texte clair. Un attaquant peut intercepter et exploiter ces données. | Mettre en place HTTPS pour chiffrer les échanges et améliorer la confidentialité. |  Aller sur la page web et vérifier que le site est disponible en https (petit cadenas)|
+| Web | Exploitation de ports ou services dépréciés | Un service ou port ancien toujours actif peut être une porte d’entrée pour un attaquant dans l’infrastructure. | Appliquer les bonnes pratiques de *hardening* : fermer les ports inutilisés, arrêter les services non essentiels, effectuer des mises à jour régulières du VPS et des images des services. |Faire régulièrement des dockers ps ainsi que vérifier les ports ouverts par un service et les comparer aux ports nécessaires.|
+| Mail | Spams et phishing | Spam: aussi appelé pourriel est principalement des publicités envoyées en grande quantité. Phishing: Un attaquant envoie un mail provenant d'une adresse semblant à première vue fiable mais contenant un lien ou un fichier malicieux | Mettre en place DKIM, DMARC, SpamAssassin, SPF, record MX PTR-A ainsi un firewall correct.| Utiliser MXToolBox ainsi que DKIMValidator et SpamAssassin. |
+| Mail | Menaces sur la confidentialité | Un mails peut contenir des données professionnelless confidentielles ou bien des données privées sensibles qui ne doivent pas tombé entre de mauvaises mains. | Mettre en place le chiffrement de communications protocolaire avec TLS.| Utiliser une trace wireshark et vérifier que l'échange est effectuer via TLS. |
+| DNS | ID Spoofing, Cache Poisoning, Tunneling | Un attaquant exploite le DNS de diverces manières pour attaquer soit les utilisateurd (ID Spoofing, Cache Poisoning) ou le réseaux (Tunneling) | Mettre en place DNSSEC. | Utiliser zone master pour vérifier que DNSSEC est mit en place et fonctionnel. |
+
+
+
+
 
 Nous pouvons observer que les risques à surveiller en priorité sont: #3, #8 et #9.
 
